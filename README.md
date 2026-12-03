@@ -67,14 +67,27 @@ have been the next step.
 
 The claims in the book come from a literature review done in November 2026. The working notes are in [`research_notes/`](research_notes) and the synthesis in [`reports/`](reports). Each note says how every source was checked: read in full, abstract only, or second-hand. Many could only be checked from abstracts, so corrections from people with journal access are especially welcome.
 
-## Run it
+## Run it on your computer
+
+All you need is [Node.js](https://nodejs.org) 20.9 or newer, which comes with `npm`. There are
+no accounts, API keys, databases or settings: the portraits and all the data are in the
+repository.
 
 ```bash
+git clone https://github.com/youssefhassan/faces-of-humanity.git
+cd faces-of-humanity
 npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Then open http://localhost:3000. Your scores are kept in your browser only.
+
+To run the faster production version instead of the development server:
+
+```bash
+npm run build
+npm start
+```
 
 ## Test it
 
@@ -82,7 +95,7 @@ Open http://localhost:3000.
 npm run check                 # lint, types, data tests, browser tests
 npm run test:data             # the portrait index against the files, in under a second
 npm run test:e2e              # plays every game in a real browser, about a minute
-npx playwright install chromium   # once, before the first browser run
+npx playwright install chromium   # once, before the first browser run (downloads a browser)
 ```
 
 The browser tests build the site, then play the test, the retest, both drills and the strip
