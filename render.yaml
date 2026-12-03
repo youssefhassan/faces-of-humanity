@@ -1,0 +1,15 @@
+# Render Blueprint for Faces of Humanity
+# https://render.com/docs/blueprint-spec
+
+services:
+  - type: web
+    name: faces-of-humanity
+    runtime: node
+    buildCommand: npm install && npm run build
+    startCommand: npm run start
+    # Deploy only after the Check workflow on GitHub has passed.
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+    healthCheckPath: /
